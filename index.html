@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificador de Rotacion Semanal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="app__header">
+            <h1>Planificador de Rotacion Semanal</h1>
+            <p>Define tecnicos disponibles y pabellones por dia para generar una asignacion automatica sin repeticiones consecutivas.</p>
+        </header>
+
+        <main class="app__body">
+            <section class="card">
+                <header class="card__header">
+                    <h2>Tecnicos <span id="tech-count">0/9</span></h2>
+                    <div class="add-tech">
+                        <input id="new-tech-name" type="text" placeholder="Nombre del tecnico" maxlength="40">
+                        <button id="add-tech">Agregar</button>
+                    </div>
+                </header>
+                <div class="card__body">
+                    <div class="table-responsive">
+                        <table class="tech-table">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th colspan="5">Estado por dia</th>
+                                    <th></th>
+                                </tr>
+                                <tr class="subhead">
+                                    <th></th>
+                                    <th>Lun</th>
+                                    <th>Mar</th>
+                                    <th>Mie</th>
+                                    <th>Jue</th>
+                                    <th>Vie</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="tech-list">
+                                <tr class="empty">
+                                    <td colspan="7">Agrega hasta nueve tecnicos para comenzar.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <header class="card__header">
+                    <h2>Pabellones por dia</h2>
+                    <p class="hint">Incluye siempre P1; los demas pueden cambiar segun la disponibilidad diaria.</p>
+                </header>
+                <div class="card__body">
+                    <div class="pab-grid" id="pabellones-form"></div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app__footer">
+            <div class="actions">
+                <button id="reset">Limpiar</button>
+                <button id="generate" class="primary">Generar planificacion</button>
+            </div>
+            <div id="messages" role="status" aria-live="polite"></div>
+        </footer>
+
+        <section class="card card--result" id="result-card" hidden>
+            <header class="card__header">
+                <h2>Rotacion generada</h2>
+                <p id="result-note"></p>
+            </header>
+            <div class="export-actions">
+                <button id="copy-text">Copiar reporte</button>
+                <button id="download-csv">Descargar CSV</button>
+            </div>
+            <div class="card__body" id="schedule"></div>
+        </section>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
